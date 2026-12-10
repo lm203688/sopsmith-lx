@@ -1,0 +1,53 @@
+{
+  "name": "SOPSmith",
+  "shortName": "SOPSmith",
+  "tagline": "Process notes to structured SOP documents",
+  "description": "Turn raw process notes into a structured SOP (goal, prerequisites, numbered steps with owner and checkpoint, exception handling) with your own Gemini key. Edit, then export Markdown/text. No servers, no accounts, no telemetry.",
+  "theme": "#ea580c",
+  "category": "Productivity",
+  "price": "24",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "doc",
+  "free": { "text": "Manual SOPs (up to 10/month) + AI-structured SOPs (up to 20/month)", "aiLimit": "up to 20 AI SOPs per month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$24 once" },
+  "features": [
+    "Paste or write process notes (one step per line)",
+    "AI structures the SOP: goal, prerequisites, numbered steps, owner + checkpoint, exceptions",
+    "Manual edit + preview before saving",
+    "Export Markdown/text to paste into your wiki or Notion",
+    "Local IndexedDB history — your process notes never leave your device",
+    "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Export", "value": "Markdown + text" },
+    { "label": "Price", "value": "$24 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "SOPSmith vs process-doc SaaS",
+    "headers": ["SOPSmith", "Process-doc SaaS"],
+    "rows": [
+      ["$24 once", "$29–129/month (typical subscription)"],
+      ["Text in, SOP out, local", "Screen recording + team hosting"],
+      ["Export only, no team account", "Per-user cloud account required"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it record my screen?", "a": "No. v1 takes text input (one step per line or pasted notes). Screen-recording-to-steps is a later phase." },
+    { "q": "Where are my SOPs stored?", "a": "On your device in IndexedDB. Nothing is uploaded and your process notes never leave your device." },
+    { "q": "Does it use AI?", "a": "Yes — SOP structuring with your own Gemini key. Requests go directly from your browser to Google; we are not in the middle." },
+    { "q": "What does Pro cost?", "a": "$24 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + local-first SOP drafts + BYOK structuring from raw notes.",
+  "keywords": ["sop", "standard operating procedure", "process", "onboarding", "documentation", "team", "wiki", "ai", "local", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "social": "SOPSmith: process notes to structured SOP documents, $24 once, zero upload.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": [
+    { "name": "SOP template (Notion)", "url": "", "note": "link added at release" },
+    { "name": "PropKit (proposal builder)", "url": "", "note": "link added at release" }
+  ]
+}
