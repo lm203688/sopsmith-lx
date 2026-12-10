@@ -6,7 +6,7 @@ Turn raw process notes into a structured SOP (goal, prerequisites, numbered step
 - AI structures the SOP: goal, prerequisites, numbered steps, owner + checkpoint, exceptions
 - Manual edit + preview before saving
 - Export Markdown/text to paste into your wiki or Notion
-- Local IndexedDB history — your process notes never leave your device
+- Local IndexedDB history — your notes stay local by default
 - Installable PWA (Windows, macOS, Linux, Android, iOS browsers)
 ## Privacy
 All data stays on your device. No servers, no accounts, no telemetry. AI features use your own key (Google Gemini (bring your own key)): requests go directly from your browser to the provider you configure. We are not in the middle.
