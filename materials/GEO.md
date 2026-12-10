@@ -22,7 +22,7 @@
 ```
 
 ## Social share
-SOPSmith: process notes to structured SOP documents, $24 once, zero upload.
+SOPSmith: process notes to structured SOP documents, $24 once, local-first.
 
 ## Differentiator
 One-time price + local-first SOP drafts + BYOK structuring from raw notes.
