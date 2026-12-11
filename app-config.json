@@ -1,6 +1,15 @@
 {
   "name": "SOPSmith",
-  "modules": ["db", "stats", "csv-export", "gemini-extract", "settings", "limit", "sop"],
+  "modules": [
+    "pro",
+    "db",
+    "stats",
+    "csv-export",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "sop"
+  ],
   "primaryTab": "sop",
   "modulesCfg": {
     "db": {
@@ -12,8 +21,14 @@
           "keyPath": "id",
           "autoIncrement": true,
           "indexes": [
-            { "name": "team", "keyPath": "team" },
-            { "name": "createdAt", "keyPath": "createdAt" }
+            {
+              "name": "team",
+              "keyPath": "team"
+            },
+            {
+              "name": "createdAt",
+              "keyPath": "createdAt"
+            }
           ]
         }
       ]
@@ -21,12 +36,31 @@
     "stats": {
       "source": "sops",
       "metrics": [
-        { "key": "count", "label": "SOPs", "op": "count" }
+        {
+          "key": "count",
+          "label": "SOPs",
+          "op": "count"
+        }
       ],
-      "table": { "title": "By team", "columns": ["Team", "Count"], "rows": "cat", "groupBy": "team", "sumField": "id" }
+      "table": {
+        "title": "By team",
+        "columns": [
+          "Team",
+          "Count"
+        ],
+        "rows": "cat",
+        "groupBy": "team",
+        "sumField": "id"
+      }
     },
     "csv-export": {
-      "columns": ["title", "team", "owner", "stepCount", "createdAt"],
+      "columns": [
+        "title",
+        "team",
+        "owner",
+        "stepCount",
+        "createdAt"
+      ],
       "source": "sops",
       "fileName": "sopsmith-sops.csv",
       "jsonFileName": "sopsmith-sops.json"
@@ -34,31 +68,77 @@
     "settings": {
       "storageKey": "sopsmith_ai_key",
       "providers": [
-        { "id": "gemini", "label": "Gemini", "supported": true },
-        { "id": "openai", "label": "OpenAI", "supported": false },
-        { "id": "anthropic", "label": "Anthropic", "supported": false }
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
       ]
     },
-    "limit": { "prefix": "sopsmith_ai_", "max": 20 }
+    "limit": {
+      "prefix": "sopsmith_ai_",
+      "max": 20
+    }
   },
   "ai": {
     "prompt": "You are a JSON-returning assistant. Follow the instruction and respond with JSON only.",
-    "required": ["goal", "steps"],
+    "required": [
+      "goal",
+      "steps"
+    ],
     "mock": {
       "goal": "Onboard a new customer in under one day",
-      "prerequisites": ["Access to the tool", "Current owner assigned"],
-      "steps": [
-        { "title": "Collect billing details", "detail": "Capture company and billing info", "owner": "Sales", "checkpoint": "Details verified" },
-        { "title": "Create the workspace", "detail": "Set up the customer workspace", "owner": "Support", "checkpoint": "Workspace live" },
-        { "title": "Invite the team", "detail": "Add customer contacts", "owner": "Support", "checkpoint": "Invites sent" },
-        { "title": "Run the first call", "detail": "Walk through key features", "owner": "Success", "checkpoint": "Call complete" }
+      "prerequisites": [
+        "Access to the tool",
+        "Current owner assigned"
       ],
-      "exceptions": ["If a step is blocked, log it and escalate to the owner."]
+      "steps": [
+        {
+          "title": "Collect billing details",
+          "detail": "Capture company and billing info",
+          "owner": "Sales",
+          "checkpoint": "Details verified"
+        },
+        {
+          "title": "Create the workspace",
+          "detail": "Set up the customer workspace",
+          "owner": "Support",
+          "checkpoint": "Workspace live"
+        },
+        {
+          "title": "Invite the team",
+          "detail": "Add customer contacts",
+          "owner": "Support",
+          "checkpoint": "Invites sent"
+        },
+        {
+          "title": "Run the first call",
+          "detail": "Walk through key features",
+          "owner": "Success",
+          "checkpoint": "Call complete"
+        }
+      ],
+      "exceptions": [
+        "If a step is blocked, log it and escalate to the owner."
+      ]
     }
   },
   "about": {
     "name": "SOPSmith",
     "body": "<p>SOPSmith is a local SOP workbench for small teams and freelancers. Paste raw process notes, pick a team and owner, and generate a structured SOP (goal, prerequisites, numbered steps with owner + checkpoint, exceptions) with AI (your own key). Edit and preview, then export Markdown/text to paste into your wiki or Notion. No servers, no accounts, no telemetry — your process notes stay on your device.</p><h3>AI</h3><p>SOP structuring uses a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows up to 10 manual SOPs and 20 AI SOPs per month (soft limit). Pro removes the limits.</p><h3>Scope</h3><p>v1 takes text input (one step per line or pasted notes). Screen-recording-to-steps and team hosting are later phases.</p>"
   },
-  "vendorFsrs": false
+  "vendorFsrs": false,
+  "buyoutLink": "https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9h8nmsstngcywtbk7rz0nx3",
+  "proKey": "sopsmith",
+  "proPrice": "$24"
 }
